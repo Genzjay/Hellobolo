@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HelloDate — meet people around the world.">
+<title>HelloDate — Meet the world</title>
+<style>
+:root{--pink:#ef4b83;--purple:#7657d5;--ink:#242238;--muted:#77758b;--bg:#faf8ff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;box-shadow:0 2px 15px #25144a12;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;color:var(--pink)}.logo span{color:var(--purple)}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+button,.btn{border:0;border-radius:24px;padding:12px 19px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:700;cursor:pointer}
+.hero{padding:65px 7% 48px;text-align:center;background:linear-gradient(130deg,#ffe5ef,#eee8ff)}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px}.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{color:#625e78;font-size:18px;margin:0 auto 24px;max-width:600px}
+.wrap{max-width:1100px;margin:35px auto;padding:0 20px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;padding:16px;border-radius:16px;box-shadow:0 5px 22px #24144a0d}
+input,select{padding:12px;border:1px solid #e5e1ef;border-radius:10px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:22px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #25144a12}
+.avatar{height:230px;background:linear-gradient(135deg,#f8c7d9,#cfc2ff);display:flex;align-items:center;justify-content:center;font-size:72px}
+.info{padding:16px}.info h3{margin:0 0 6px}.info p{margin:5px 0;color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}.secondary{background:#f0edf8;color:var(--purple)}
+.panel{display:none;background:white;padding:22px;border-radius:18px;margin-top:24px;box-shadow:0 8px 25px #25144a12}
+.panel h2{margin-top:0}.chatbox{height:190px;overflow:auto;background:#faf8ff;border-radius:12px;padding:12px;margin:12px 0}
+.bubble{background:#eee8ff;border-radius:14px;padding:9px 12px;margin:7px 0;max-width:80%;width:fit-content}.mine{background:#ffe5ef;margin-left:auto}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f2dfae;padding:13px 16px;border-radius:12px;color:#70551a;font-size:13px;line-height:1.5}
+@media(max-width:600px){header{padding:14px 5%}nav a{display:none}.hero{padding:48px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Hello<span>Date</span> 🌍</div>
+  <nav><a href="#discover">Discover</a><a href="#chat">Chat</a><a href="#safety">Safety</a><button onclick="showSignup()">Join free</button></nav>
+</header>
+<section class="hero">
+  <h1>Meet the world with <em>HelloDate</em></h1>
+  <p>Make new connections, discover people from different countries and start a conversation.</p>
+  <button onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">Discover people</button>
+</section>
+<main class="wrap" id="discover">
+  <div class="notice"><b>Demo preview:</b> These are sample profiles and the chat below is a local demonstration. No real users or messages are connected yet. We'll connect secure accounts, database and live chat before launch.</div>
+  <h2>Discover people</h2>
+  <div class="filters">
+    <select id="country"><option value="">All countries</option><option>India</option><option>Thailand</option><option>Russia</option><option>Ukraine</option><option>Turkey</option></select>
+    <select id="gender"><option value="">Everyone</option><option>Woman</option><option>Man</option></select>
+    <select id="age"><option value="">Any age</option><option value="18-25">18–25</option><option value="26-35">26–35</option><option value="36-45">36–45</option></select>
+    <button onclick="filterProfiles()">Search</button>
+  </div>
+  <div class="grid" id="profiles"></div>
+  <section class="panel" id="signup">
+    <h2>Create your HelloDate account</h2>
+    <p>This is a preview form only. Account creation will be enabled after secure authentication is connected.</p>
+    <input placeholder="Your display name" aria-label="Display name">
+    <input placeholder="Email address" type="email" aria-label="Email address">
+    <select aria-label="I am"><option>I am…</option><option>Woman</option><option>Man</option><option>Another identity</option></select>
+    <p><label><input type="checkbox"> I confirm I am 18 or older and agree to the community rules.</label></p>
+    <button onclick="alert('Account sign-up will be connected in the next build.')">Continue</button>
+  </section>
+  <section class="panel" id="chat">
+    <h2>Chat demo <span id="chatname"></span></h2>
+    <div class="chatbox" id="messages"><div class="bubble">Hello! Welcome to the demo chat. 👋</div></div>
+    <input id="message" placeholder="Write a message…" style="width:75%">
+    <button onclick="sendMessage()">Send</button>
+    <p style="font-size:12px;color:#777">Demo only: messages stay in this browser and are not sent to another person.</p>
+  </section>
+  <section class="panel" id="safety" style="display:block">
+    <h2>Safety comes first</h2>
+    <p>For launch, HelloDate should require members to be 18+, provide block/report tools, protect private information, and moderate abusive or fake accounts. Never share financial details or send money to someone you have not verified.</p>
+  </section>
+</main>
+<footer>© 2026 HelloDate · Meet People. Make Friends. Chat for Free.</footer>
+<script>
+const people=[
+{name:"Ananya",age:25,country:"India",gender:"Woman",emoji:"👩🏻"},
+{name:"Mali",age:23,country:"Thailand",gender:"Woman",emoji:"👩🏻‍🦰"},
+{name:"Alex",age:29,country:"Russia",gender:"Man",emoji:"👨🏼"},
+{name:"Olena",age:27,country:"Ukraine",gender:"Woman",emoji:"👩🏼"},
+{name:"Emre",age:31,country:"Turkey",gender:"Man",emoji:"👨🏻"},
+{name:"Rahul",age:28,country:"India",gender:"Man",emoji:"👨🏽"}
+];
+function render(list){document.getElementById('profiles').innerHTML=list.map(p=>`<article class="card"><div class="avatar">${p.emoji}</div><div class="info"><h3>${p.name}, ${p.age}</h3><p>📍 ${p.country} · ${p.gender}</p><div class="actions"><button onclick="like('${p.name}')">♡ Like</button><button class="secondary" onclick="openChat('${p.name}')">Message</button></div></div></article>`).join('')}
+function filterProfiles(){let c=document.getElementById('country').value,g=document.getElementById('gender').value,a=document.getElementById('age').value;render(people.filter(p=>(!c||p.country===c)&&(!g||p.gender===g)&&(!a||(p.age>=+a.split('-')[0]&&p.age<=+a.split('-')[1]))))}
+function like(n){alert('You liked '+n+'! In the live version, likes and mutual matches will be saved to your account.')}
+function showSignup(){let s=document.getElementById('signup');s.style.display='block';s.scrollIntoView({behavior:'smooth'})}
+function openChat(n){document.getElementById('chat').style.display='block';document.getElementById('chatname').textContent='with '+n;document.getElementById('chat').scrollIntoView({behavior:'smooth'})}
+function sendMessage(){let i=document.getElementById('message');if(!i.value.trim())return;let d=document.createElement('div');d.className='bubble mine';d.textContent=i.value;document.getElementById('messages').appendChild(d);i.value='';}
+render(people);
+</script>
+</body>
+</html>
